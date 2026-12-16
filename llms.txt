@@ -1,0 +1,12 @@
+# Ashraf Hosen Jubaed (Ashraf Dev71)
+
+> Developer and interface builder from Bangladesh. Portfolio: https://ashraf-dev71.tech/
+
+## Projects
+- [CheckHost](https://ip-checker.ashraf-dev71.tech/): IP, DNS, WHOIS, SSL and host diagnostics.
+- [NetPulse](https://net-pulse.ashraf-dev71.tech/): Real internet speed test with bufferbloat grade.
+- [ResumeGenie](https://resume-genie.ashraf-dev71.tech/): Bangladesh-first CV, ID card and certificate maker.
+- [NoAd Music](https://github.com/ashraf-dev71/noad-music): Ad-free music app for Android.
+
+## Profiles
+- GitHub: https://github.com/ashraf-dev71
