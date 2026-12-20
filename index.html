@@ -1543,6 +1543,7 @@
   var copyBtn = document.getElementById("copyEmail");
   copyBtn.addEventListener("click", function(){
     var email = document.getElementById("emailText").textContent.trim();
+    if (email.indexOf("@") === -1) email = "jubayed45jh@gmail.com";
     function done(){ showToast("Email copied — " + email); }
     function fallback(){
       var ta = document.createElement("textarea");
