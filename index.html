@@ -62,7 +62,8 @@
   :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:8px}
 
   /* scroll progress */
-  #progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:90;
+  #progress{position:fixed; top:0; left:0; height:3px; width:100%; z-index:90;
+    transform:scaleX(0); transform-origin:0 50%;
     background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
     box-shadow:0 0 14px color-mix(in srgb, var(--violet) 80%, transparent)}
 
@@ -464,13 +465,6 @@
   body{transition:background .5s ease}
   .aurora{transition:background .5s ease}
 
-  /* ---------- nav command button ---------- */
-  .kbd-btn{display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:9px 13px;
-    border-radius:11px; border:1px solid var(--line2); background:var(--glass); color:var(--muted);
-    font-family:var(--font-m); font-size:13px; font-weight:700; box-shadow:var(--edge);
-    transition:color .2s, background .2s, box-shadow .2s}
-  .kbd-btn:hover{color:var(--ink); background:var(--glass2);
-    box-shadow:var(--edge), 0 0 20px -4px color-mix(in srgb, var(--violet) 80%, transparent)}
 
   /* ---------- hero meta: badge + Dhaka clock ---------- */
   .hero{position:relative}
@@ -639,12 +633,6 @@
 
 
   /* ---------- level-up 2: lang toggle / terminal / github / journey ---------- */
-  .lang-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px; min-width:58px;
-    padding:9px 13px; border-radius:11px; border:1px solid var(--line2); background:var(--glass);
-    color:var(--ink); font-weight:800; font-size:14px; box-shadow:var(--edge);
-    transition:background .2s, box-shadow .2s, transform .2s}
-  .lang-btn:hover{background:var(--glass2); transform:translateY(-1px);
-    box-shadow:var(--edge), 0 0 20px -4px color-mix(in srgb, var(--cyan) 85%, transparent)}
   button.social{font-family:inherit; cursor:pointer; color:var(--ink)}
 
   .term-live{border-top:1px solid var(--line); padding:16px 18px 18px; background:rgba(255,255,255,.025)}
@@ -723,8 +711,6 @@
     .brand{gap:8px}
     .brand img{width:32px; height:32px; border-radius:10px}
     .brand b{font-size:14px}
-    .lang-btn{min-width:52px; padding:9px 10px; font-size:13.5px}
-    .kbd-btn{padding:9px 10px}
     .nav-cta{padding:10px 11px; font-size:13px}
     .gh-strip{padding:20px 16px}
     .term-live{padding:14px 14px 16px}
@@ -885,6 +871,28 @@
   .edit-reset{background:var(--glass2);border:1px solid var(--line2);color:var(--ink);
     font-weight:700;font-size:14.5px;padding:12px 22px;border-radius:12px;min-height:44px}
   .edit-status{min-height:20px;margin-top:14px;color:var(--cyan);font-family:var(--font-m);font-size:12px}
+
+  /* mobile smoothness: opaque glass, no backdrop blur, transform-only aurora */
+  @media (max-width:760px){
+    :root{--glass:rgba(18,25,64,.58); --glass2:rgba(26,35,82,.68)}
+    *,*::before,*::after{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
+    header.nav{background:rgba(5,8,26,.92)}
+    .terminal{background:rgba(6,9,28,.92)}
+    .theme-panel,dialog.palette,dialog.quickview,.edit-dialog{background:rgba(8,12,34,.97)}
+    .chips a{background:rgba(12,17,44,.88)}
+    .clock{background:rgba(12,17,44,.85)}
+    .hero-badge,.hero-chip{background:rgba(10,15,42,.92)}
+    .hero-card figcaption{background:rgba(8,12,34,.92)}
+    .marquee{background:rgba(10,14,40,.55)}
+    .to-top{background:rgba(8,12,34,.92)}
+    .aurora::before,.aurora::after{width:115vw; height:115vw}
+    .aurora::before{animation:drift1 24s ease-in-out infinite alternate; filter:blur(46px); will-change:transform}
+    .aurora::after{animation:drift2 30s ease-in-out infinite alternate; filter:blur(46px); will-change:transform}
+    .hero-card::before{animation:none; filter:blur(22px)}
+    h1 .grad,.grad{animation:none}
+    .noise{display:none}
+    section{content-visibility:auto; contain-intrinsic-size:auto 1400px}
+  }
 </style>
 </head>
 <body>
@@ -897,7 +905,7 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Ashraf Hosen Jubaed — home">
-      <img src="/FB_IMG_1770646304688.jpg" alt="" width="36" height="36" />
+      <img src="/FB_IMG_1770646304688.jpg" alt="" width="36" height="36" decoding="async" />
       <span><b>Ashraf Dev71</b><small>BANGLADESH · BUILDER</small></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
@@ -906,8 +914,6 @@
       <a href="#gallery" data-i18n="navGallery">Gallery</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
-    <button class="lang-btn" type="button" id="langToggle" aria-label="বাংলায় দেখুন — switch language to Bangla">বাংলা</button>
-    <button class="kbd-btn" type="button" id="paletteBtn" aria-haspopup="dialog" aria-label="Open command palette (Ctrl or Cmd K)">⌘K</button>
     <a class="nav-cta" href="https://github.com/ashraf-dev71" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
@@ -950,7 +956,7 @@
       <button class="tilt-chip" type="button" id="tiltChip" aria-pressed="false" aria-label="Turn on photo tilt — move your phone or mouse to tilt the photo">📱 <span data-i18n="tiltChip">Tilt</span></button>
       <div class="hero-badge">Independent builder 🇧🇩</div>
       <figure>
-        <img src="/FB_IMG_1770646304688.jpg" alt="Ashraf Hosen Jubaed, independent builder from Bangladesh" width="710" height="960" fetchpriority="high" />
+        <img src="/FB_IMG_1770646304688.jpg" alt="Ashraf Hosen Jubaed, independent builder from Bangladesh" width="710" height="960" fetchpriority="high" decoding="async" />
         <figcaption>
           <span><b>Ashraf Hosen Jubaed</b><br /><span>@ASHRAF-DEV71</span></span>
         </figcaption>
@@ -981,6 +987,8 @@
         <button class="term-chip" type="button" data-cmd="theme sunset">theme sunset</button>
         <button class="term-chip" type="button" data-cmd="theme matrix">theme matrix</button>
         <button class="term-chip" type="button" data-cmd="theme aurora">theme aurora</button>
+        <button class="term-chip" type="button" data-cmd="lang">lang</button>
+        <button class="term-chip" type="button" data-cmd="palette">palette</button>
         <button class="term-chip" type="button" data-cmd="clear">clear</button>
       </div>
       <form class="term-form" id="termForm">
@@ -1285,15 +1293,15 @@
     </div>
     <div class="gallery">
       <button class="shot reveal" type="button" data-full="/IMG-20260209-WA0005.jpg" data-title="Quiet shores">
-        <img src="/IMG-20260209-WA0005.jpg" alt="Anime-style artwork of two figures sitting by a lake at sunset, mountains behind" width="1080" height="716" loading="lazy" />
+        <img src="/IMG-20260209-WA0005.jpg" alt="Anime-style artwork of two figures sitting by a lake at sunset, mountains behind" width="1080" height="716" loading="lazy" decoding="async" />
         <figcaption><span>FRAME 01</span>Quiet shores</figcaption>
       </button>
       <button class="shot reveal" type="button" data-full="/FB_IMG_1770646304688.jpg" data-title="Ashraf Hosen Jubaed">
-        <img src="/FB_IMG_1770646304688.jpg" alt="Portrait of Ashraf Hosen Jubaed smiling in a blue checked shirt" width="710" height="960" loading="lazy" />
+        <img src="/FB_IMG_1770646304688.jpg" alt="Portrait of Ashraf Hosen Jubaed smiling in a blue checked shirt" width="710" height="960" loading="lazy" decoding="async" />
         <figcaption><span>FRAME 02</span>The builder</figcaption>
       </button>
       <button class="shot reveal" type="button" data-full="/FB_IMG_1770799211354.jpg" data-title="Dark mode, always">
-        <img src="/FB_IMG_1770799211354.jpg" alt="Dark anime-style artwork with glowing red eyes and neon line art" width="960" height="960" loading="lazy" />
+        <img src="/FB_IMG_1770799211354.jpg" alt="Dark anime-style artwork with glowing red eyes and neon line art" width="960" height="960" loading="lazy" decoding="async" />
         <figcaption><span>FRAME 03</span>Dark mode, always</figcaption>
       </button>
     </div>
@@ -1419,9 +1427,14 @@
   function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  var progressTick = false;
+  window.addEventListener("scroll", function(){
+    if (progressTick) return;
+    progressTick = true;
+    requestAnimationFrame(function(){ progressTick = false; onScroll(); });
+  }, { passive: true });
   onScroll();
 
   /* typing line */
@@ -1456,7 +1469,7 @@
       filters.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
       var f = btn.getAttribute("data-filter");
       var shown = 0;
-      cards.forEach(function(card){
+      document.querySelectorAll("#projectGrid .card").forEach(function(card){
         var kinds = (card.getAttribute("data-kind") || "").split(" ");
         var show = (f === "all" || kinds.indexOf(f) !== -1);
         card.hidden = !show;
@@ -1637,12 +1650,12 @@
     refreshParticleColors();
     function sizeCanvas(){
       var r = canvas.parentElement.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       cw = r.width; ch = r.height;
+      var dpr = Math.min(window.devicePixelRatio || 1, cw < 560 ? 1.25 : 1.5);
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = cw < 560 ? 34 : 52;
+      var count = cw < 560 ? 18 : 52;
       parts = [];
       for (var i = 0; i < count; i++) {
         parts.push({
@@ -1748,7 +1761,12 @@
   function syncThemeCtl(){
     themeCtl.classList.toggle("show", window.scrollY > 420 || !themePanel.hidden);
   }
-  window.addEventListener("scroll", syncThemeCtl, { passive: true });
+  var themeTick = false;
+  window.addEventListener("scroll", function(){
+    if (themeTick) return;
+    themeTick = true;
+    requestAnimationFrame(function(){ themeTick = false; syncThemeCtl(); });
+  }, { passive: true });
   syncThemeCtl();
   document.addEventListener("click", function(e){
     if (!themePanel.hidden && !e.target.closest(".theme-ctl")) setPanel(false);
@@ -1983,7 +2001,6 @@
     else if (e.key === "Enter") { e.preventDefault(); runPalette(paletteActive); }
   });
   palette.addEventListener("click", function(e){ if (e.target === palette) palette.close(); });
-  document.getElementById("paletteBtn").addEventListener("click", openPalette);
   document.addEventListener("keydown", function(e){
     if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
       e.preventDefault();
@@ -2123,7 +2140,12 @@
     var onScrollTop = function(){
       toTop.classList.toggle("show", window.scrollY > 600);
     };
-    window.addEventListener("scroll", onScrollTop, { passive: true });
+    var topTick = false;
+    window.addEventListener("scroll", function(){
+      if (topTick) return;
+      topTick = true;
+      requestAnimationFrame(function(){ topTick = false; onScrollTop(); });
+    }, { passive: true });
     onScrollTop();
     toTop.addEventListener("click", function(){
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -2239,7 +2261,6 @@
     var savedLang = localStorage.getItem("aurora-lang");
     if (savedLang === "bn" || savedLang === "en") currentLang = savedLang;
   } catch (e) {}
-  var langToggle = document.getElementById("langToggle");
   function applyLang(lang, save){
     if (lang !== "bn" && lang !== "en") lang = "en";
     currentLang = lang;
@@ -2249,11 +2270,6 @@
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
     document.documentElement.setAttribute("lang", lang === "bn" ? "bn" : "en");
-    if (langToggle) {
-      langToggle.textContent = lang === "bn" ? "EN" : "বাংলা";
-      langToggle.setAttribute("aria-label", lang === "bn"
-        ? "Switch language to English" : "বাংলায় দেখুন — switch language to Bangla");
-    }
     if (save) { try { localStorage.setItem("aurora-lang", lang); } catch (e) {} }
     if (typeof updateGhStatus === "function") updateGhStatus();
   }
@@ -2261,7 +2277,6 @@
     applyLang(currentLang === "bn" ? "en" : "bn", true);
     showToast(currentLang === "bn" ? "বাংলা চালু হলো 🇧🇩" : "English on 🌐");
   }
-  if (langToggle) langToggle.addEventListener("click", toggleLang);
   applyLang(currentLang, false);
 
   /* ---- interactive mini terminal ---- */
@@ -2290,6 +2305,7 @@
     "&nbsp;&nbsp;<b>journey</b> — milestones<br>" +
     "&nbsp;&nbsp;<b>share</b> — download the share card<br>" +
     "&nbsp;&nbsp;<b>lang</b> — switch EN / বাংলা<br>" +
+    "&nbsp;&nbsp;<b>palette</b> — open the command palette<br>" +
     "&nbsp;&nbsp;<b>clear</b> — clear the terminal";
   function runTermCommand(raw){
     var cmd = String(raw || "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -2335,6 +2351,9 @@
     } else if (head === "lang") {
       toggleLang();
       termPrint("<span class=\"t-ok\">Language: " + (currentLang === "bn" ? "বাংলা" : "English") + "</span>");
+    } else if (head === "palette") {
+      termPrint("<span class=\"t-ok\">Opening command palette…</span>");
+      setTimeout(openPalette, 350);
     } else if (head === "clear") {
       if (termOut) termOut.innerHTML = "";
     } else {
@@ -3088,6 +3107,275 @@
     try { sessionStorage.setItem("gh-user-v1", JSON.stringify({ public_repos: data.public_repos })); } catch (e) {}
     applyRepoCount(data.public_repos);
   }).catch(function(){ /* keep the honest HTML fallback (7) */ });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var ACCENTS = ["#22d3ee", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#93c5fd"];
+  function cacheGet(key){
+    try { return JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) { return null; }
+  }
+  function cacheSet(key, val){
+    try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function fetchJson(url){
+    return fetch(url, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function(res){ if (!res.ok) throw new Error("GitHub API " + res.status); return res.json(); });
+  }
+
+  /* ---- auto gallery: repo-root files named gallery-* ---- */
+  function captionFor(name){
+    var base = name.replace(/\.(jpe?g|png|webp)$/i, "")
+                   .replace(/^gallery-/i, "")
+                   .replace(/^\d{8}-?/, "")
+                   .replace(/[-_]+/g, " ").trim();
+    if (!base) return "New frame";
+    return base.charAt(0).toUpperCase() + base.slice(1);
+  }
+  function renderGallery(files){
+    var gallery = document.querySelector(".gallery");
+    if (!gallery || !files || !files.length) return;
+    var dialog = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lightboxImg");
+    var lbTitle = document.getElementById("lightboxTitle");
+    var start = gallery.querySelectorAll(".shot").length;
+    files.forEach(function(name, i){
+      var caption = captionFor(name);
+      var src = "/" + encodeURIComponent(name);
+      var btn = document.createElement("button");
+      btn.className = "shot";
+      btn.type = "button";
+      btn.setAttribute("data-full", src);
+      btn.setAttribute("data-title", caption);
+      btn.setAttribute("data-auto", "1");
+      var img = document.createElement("img");
+      img.src = src;
+      img.alt = caption;
+      img.loading = "lazy";
+      img.decoding = "async";
+      var cap = document.createElement("figcaption");
+      var frame = document.createElement("span");
+      frame.textContent = "FRAME " + ("0" + (start + i + 1)).slice(-2);
+      cap.appendChild(frame);
+      cap.appendChild(document.createTextNode(caption));
+      btn.appendChild(img);
+      btn.appendChild(cap);
+      btn.addEventListener("click", function(){
+        if (!dialog) return;
+        lbImg.src = src;
+        lbImg.alt = caption;
+        lbTitle.textContent = caption;
+        if (typeof dialog.showModal === "function") dialog.showModal();
+      });
+      gallery.appendChild(btn);
+    });
+  }
+  /* main photo rule: repo-root main-photo.jpg/.png/.webp becomes the hero
+     photo. Edit-site locally saved avatar wins over it; it wins over the
+     default. Swap only after the new image actually loads. */
+  function applyMainPhoto(main){
+    if (!main || !main.name) return;
+    var savedAvatar = null;
+    try {
+      savedAvatar = (JSON.parse(localStorage.getItem("ashraf-portfolio-images") || "{}") || {}).avatar;
+    } catch (e) {}
+    if (savedAvatar) return;
+    var url = "https://ashraf-dev71.tech/" + encodeURIComponent(main.name) +
+      (main.sha ? "?v=" + String(main.sha).slice(0, 8) : "");
+    var probe = new Image();
+    probe.onload = function(){
+      var hero = document.querySelector(".hero-card figure img");
+      var brand = document.querySelector(".brand img");
+      if (hero) hero.src = url;
+      if (brand) brand.src = url;
+    };
+    probe.onerror = function(){ /* keep the default photo */ };
+    probe.src = url;
+  }
+  function useListing(data){
+    renderGallery(data.gallery || []);
+    applyMainPhoto(data.main || null);
+  }
+  var cachedListing = cacheGet("gallery-list-v1");
+  if (cachedListing && Array.isArray(cachedListing.gallery)) {
+    useListing(cachedListing);
+  } else if (window.fetch) {
+    fetchJson("https://api.github.com/repos/ashraf-dev71/ashraf-dev71.github.io/contents/")
+      .then(function(list){
+        if (!Array.isArray(list)) throw new Error("Unexpected listing");
+        var files = list
+          .filter(function(f){
+            return f && f.type === "file" && typeof f.name === "string" &&
+              /^gallery-/i.test(f.name) && /\.(jpe?g|png|webp)$/i.test(f.name);
+          })
+          .map(function(f){ return f.name; })
+          .sort(function(a, b){ return b.toLowerCase().localeCompare(a.toLowerCase()); });
+        var mainFile = null;
+        list.forEach(function(f){
+          if (!mainFile && f && f.type === "file" && typeof f.name === "string" &&
+              /^main-photo\.(jpe?g|png|webp)$/i.test(f.name)) {
+            mainFile = { name: f.name, sha: f.sha || "" };
+          }
+        });
+        var data = { gallery: files, main: mainFile };
+        cacheSet("gallery-list-v1", data);
+        useListing(data);
+      })
+      .catch(function(){ /* curated frames + default photo only, silently */ });
+  }
+
+  /* ---- auto project cards: repos with topic `portfolio` ---- */
+  var CURATED = ["chack-host", "my-internet-speed-web-website-", "resume-genie",
+                 "noad-music", "adshield", "ashraf-dev71", "ashraf-dev71.github.io"];
+  function prettify(name){
+    return name.replace(/[-_]+/g, " ").trim().split(" ").map(function(w){
+      return w === w.toLowerCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }).join(" ");
+  }
+  function homepageUrl(repo){
+    var h = (repo.homepage || "").trim();
+    if (!h) return "";
+    if (/^https?:\/\//i.test(h)) return h;
+    if (/^[\w-]+(\.[\w-]+)+/.test(h)) return "https://" + h;
+    return "";
+  }
+  function kindFor(topics){
+    if (topics.indexOf("android") !== -1) return "android";
+    if (topics.indexOf("chrome-extension") !== -1 || topics.indexOf("extension") !== -1) return "extension";
+    return "web";
+  }
+  var autoRepos = null;
+  function renderProjects(){
+    var grid = document.getElementById("projectGrid");
+    if (!grid || !autoRepos || !autoRepos.length) return;
+    grid.querySelectorAll('[data-auto="1"]').forEach(function(el){ el.remove(); });
+    var bn = document.documentElement.getAttribute("lang") === "bn";
+    var activeFilter = "all";
+    var pressed = document.querySelector('.filter[aria-pressed="true"]');
+    if (pressed) activeFilter = pressed.getAttribute("data-filter") || "all";
+    var githubCard = grid.querySelector('[data-project="github"]');
+    autoRepos.forEach(function(repo, i){
+      var topics = (repo.topics || []).map(function(t){ return String(t).toLowerCase(); });
+      var kind = kindFor(topics);
+      var home = homepageUrl(repo);
+      var title = prettify(repo.name);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.setAttribute("data-kind", kind);
+      card.setAttribute("data-project", repo.name.toLowerCase());
+      card.setAttribute("data-auto", "1");
+      card.style.setProperty("--accent", ACCENTS[i % ACCENTS.length]);
+      if (activeFilter !== "all" && kind !== activeFilter) card.hidden = true;
+
+      var top = document.createElement("div");
+      top.className = "card-top";
+      var icon = document.createElement("span");
+      icon.className = "card-icon";
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>';
+      var badge = document.createElement("span");
+      badge.className = "live";
+      badge.textContent = home ? "LIVE" : "GITHUB";
+      top.appendChild(icon);
+      top.appendChild(badge);
+      card.appendChild(top);
+
+      var h3 = document.createElement("h3");
+      h3.textContent = title;
+      card.appendChild(h3);
+
+      var kindEl = document.createElement("p");
+      kindEl.className = "kind";
+      kindEl.textContent = repo.language || (bn ? "গিটহাব প্রজেক্ট" : "GitHub project");
+      card.appendChild(kindEl);
+
+      var desc = document.createElement("p");
+      desc.className = "desc";
+      desc.textContent = (repo.description || "").trim() ||
+        (bn ? "এখনো বিবরণ নেই — GitHub-এ যোগ করুন।"
+            : "No description yet — add one on GitHub.");
+      card.appendChild(desc);
+
+      var tags = [];
+      if (repo.language) tags.push(repo.language);
+      topics.filter(function(t){ return t !== "portfolio"; })
+            .slice(0, 4)
+            .forEach(function(t){ if (tags.indexOf(t) === -1) tags.push(t); });
+      if (tags.length) {
+        var ul = document.createElement("ul");
+        ul.className = "tags";
+        tags.slice(0, 5).forEach(function(t){
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      var foot = document.createElement("div");
+      foot.className = "card-foot";
+      var link = document.createElement("a");
+      link.className = "card-link";
+      link.href = home || repo.html_url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.appendChild(document.createTextNode(
+        (home ? (bn ? "খুলুন " : "Open ") : (bn ? "GitHub-এ দেখুন " : "View on GitHub ")) + title + " "));
+      link.insertAdjacentHTML("beforeend",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>');
+      var host = document.createElement("span");
+      host.className = "host";
+      host.textContent = (home || repo.html_url).replace(/^https?:\/\//, "").replace(/\/$/, "");
+      link.appendChild(host);
+      foot.appendChild(link);
+      if (home) {
+        var gh = document.createElement("a");
+        gh.className = "qv-btn";
+        gh.href = repo.html_url;
+        gh.target = "_blank";
+        gh.rel = "noopener";
+        gh.style.textDecoration = "none";
+        gh.style.display = "inline-flex";
+        gh.style.alignItems = "center";
+        gh.textContent = "GitHub ↗";
+        foot.appendChild(gh);
+      }
+      card.appendChild(foot);
+
+      if (githubCard) grid.insertBefore(card, githubCard);
+      else grid.appendChild(card);
+    });
+  }
+  function useRepos(repos){
+    autoRepos = repos;
+    renderProjects();
+    if ("MutationObserver" in window) {
+      new MutationObserver(function(){ renderProjects(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+  }
+  var cachedProjects = cacheGet("auto-projects-v1");
+  if (Array.isArray(cachedProjects)) {
+    useRepos(cachedProjects);
+  } else if (window.fetch) {
+    fetchJson("https://api.github.com/users/ashraf-dev71/repos?per_page=100&sort=updated")
+      .then(function(list){
+        if (!Array.isArray(list)) throw new Error("Unexpected repo list");
+        var repos = list.filter(function(r){
+          if (!r || r.fork || r.archived) return false;
+          if (CURATED.indexOf(String(r.name || "").toLowerCase()) !== -1) return false;
+          var topics = (r.topics || []).map(function(t){ return String(t).toLowerCase(); });
+          return topics.indexOf("portfolio") !== -1;
+        }).map(function(r){
+          return { name: r.name, description: r.description, homepage: r.homepage,
+                   language: r.language, topics: r.topics, html_url: r.html_url };
+        });
+        cacheSet("auto-projects-v1", repos);
+        useRepos(repos);
+      })
+      .catch(function(){ /* curated cards only, silently */ });
+  }
 })();
 </script>
 </body>
