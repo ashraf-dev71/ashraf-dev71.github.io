@@ -961,7 +961,7 @@
           <span><b>Ashraf Hosen Jubaed</b><br /><span>@ASHRAF-DEV71</span></span>
         </figcaption>
       </figure>
-      <div class="hero-chip"><span class="n">5</span><span data-i18n="heroChip">live products shipped</span></div>
+      <div class="hero-chip"><span class="n">6</span><span data-i18n="heroChip">live products shipped</span></div>
     </div>
   </div>
 
@@ -1009,8 +1009,8 @@
 
   <!-- STATS (real numbers only) -->
   <div class="stats reveal" aria-label="At a glance">
-    <div class="stat"><div class="n" data-count="5">5</div><div class="l" data-i18n="stat1">Live projects shipped</div></div>
-    <div class="stat"><div class="n" id="repoCount" data-count="7">7</div><div class="l" data-i18n="stat2">Public GitHub repos</div></div>
+    <div class="stat"><div class="n" data-count="6">6</div><div class="l" data-i18n="stat1">Live projects shipped</div></div>
+    <div class="stat"><div class="n" id="repoCount" data-count="8">8</div><div class="l" data-i18n="stat2">Public GitHub repos</div></div>
     <div class="stat"><div class="n" data-count="54">54</div><div class="l" data-i18n="stat3">ResumeGenie templates</div></div>
     <div class="stat"><div class="n" data-count="4">4</div><div class="l" data-i18n="stat4">Platforms — Web · Android · Chrome · Userscripts</div></div>
   </div>
@@ -1018,7 +1018,7 @@
   <!-- ACHIEVEMENTS (verified facts only) -->
   <ul class="achievements reveal" aria-label="Highlights">
     <li><span class="ach-ico" aria-hidden="true">🏆</span><span data-i18n="ach1">#1 on Google for “Ashraf Hosen Jubaed”</span></li>
-    <li><span class="ach-ico" aria-hidden="true">🚀</span><span data-i18n="ach2">5 live projects shipped</span></li>
+    <li><span class="ach-ico" aria-hidden="true">🚀</span><span data-i18n="ach2">6 live projects shipped</span></li>
     <li><span class="ach-ico" aria-hidden="true">🇧🇩</span><span data-i18n="ach3">Bangladesh-first tools</span></li>
     <li><span class="ach-ico" aria-hidden="true">⚡</span><span data-i18n="ach4">Fast on old hardware</span></li>
   </ul>
@@ -1178,7 +1178,7 @@
       <article class="card reveal" data-kind="web android extension" data-project="github" style="--accent:#93c5fd">
         <div class="card-top">
           <span class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06 0 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
-          <span class="live" id="repoBadge">7 REPOS</span>
+          <span class="live" id="repoBadge">8 REPOS</span>
         </div>
         <h3>Everything on GitHub</h3>
         <p class="kind">Open source</p>
@@ -1851,9 +1851,9 @@
     },
     github: {
       kind: "Open source", title: "Everything on GitHub", accent: "#93c5fd",
-      get desc(){ return "The source behind all of it — web tools, the Android app and the extension — public and free to read, fork and learn from. " + (window.__repoCount || 7) + " public repositories and counting."; },
+      get desc(){ return "The source behind all of it — web tools, the Android app and the extension — public and free to read, fork and learn from. " + (window.__repoCount || 8) + " public repositories and counting."; },
       get feats(){ return [
-        "<b>" + (window.__repoCount || 7) + " public repos</b> — CheckHost, NetPulse, ResumeGenie, NoAd Music, AdShield and more",
+        "<b>" + (window.__repoCount || 8) + " public repos</b> — CheckHost, NetPulse, ResumeGenie, NoAd Music, AdShield and more",
         "<b>Real projects</b> — everything listed here is live and shipped",
         "<b>Open by default</b> — read the code, open an issue, fork it"
       ]; },
@@ -1922,7 +1922,7 @@
     { label: "AdShield", sub: "Chrome extension — GitHub", kind: "PROJECT", ico: "project", keys: "adshield chrome extension adblock popunder", run: function(){ openUrl("https://github.com/ashraf-dev71/adshield"); } },
     { label: "Quick view: CheckHost", sub: "Details without leaving the page", kind: "PROJECT", ico: "project", keys: "quick view checkhost details", run: function(){ openQuickView("checkhost"); } },
     { label: "Quick view: NoAd Music", sub: "Details without leaving the page", kind: "PROJECT", ico: "project", keys: "quick view noad music details", run: function(){ openQuickView("noadmusic"); } },
-    { label: "GitHub profile", get sub(){ return "@ashraf-dev71 — " + (window.__repoCount || 7) + " public repos"; }, kind: "LINK", ico: "project", keys: "github profile repos code", run: function(){ openUrl("https://github.com/ashraf-dev71"); } },
+    { label: "GitHub profile", get sub(){ return "@ashraf-dev71 — " + (window.__repoCount || 8) + " public repos"; }, kind: "LINK", ico: "project", keys: "github profile repos code", run: function(){ openUrl("https://github.com/ashraf-dev71"); } },
     { label: "Email me", sub: "jubayed45jh@gmail.com", kind: "CONTACT", ico: "contact", keys: "email mail gmail write", run: function(){ var a = document.createElement("a"); a.href = "mailto:jubayed45jh@gmail.com"; document.body.appendChild(a); a.click(); a.remove(); } },
     { label: "Copy email address", sub: "jubayed45jh@gmail.com", kind: "ACTION", ico: "action", keys: "copy email clipboard", run: function(){ document.getElementById("copyEmail").click(); } },
     { label: "Telegram", sub: "@Ashrafhossenjubayed71", kind: "CONTACT", ico: "contact", keys: "telegram dm message chat", run: function(){ openUrl("https://t.me/Ashrafhossenjubayed71"); } },
@@ -2193,7 +2193,7 @@
       conH: "Have a good idea?<br /><span class=\"grad\">Bring it over.</span>",
       conP: "A tool you wish existed, a bug you found, or just want to talk building — my inbox and DMs are open.",
       tiltChip: "Tilt",
-      ach1: "#1 on Google for “Ashraf Hosen Jubaed”", ach2: "5 live projects shipped",
+      ach1: "#1 on Google for “Ashraf Hosen Jubaed”", ach2: "6 live projects shipped",
       ach3: "Bangladesh-first tools", ach4: "Fast on old hardware",
       labNo: "✦ LIVE LAB", labH: "Try it <span class=\"grad\">right here</span>",
       labP: "Find the right tool in two taps, watch the live status check run from your own browser, and see your connection the way my tools see it.",
@@ -2242,7 +2242,7 @@
       conH: "ভালো কোনো আইডিয়া আছে?<br /><span class=\"grad\">নিয়ে আসুন।</span>",
       conP: "যে টুলটা থাকলে ভালো হতো, পাওয়া কোনো বাগ, অথবা শুধু বানানো নিয়ে কথা — আমার ইনবক্স আর DM খোলা আছে।",
       tiltChip: "টিল্ট",
-      ach1: "“Ashraf Hosen Jubaed” লিখে Google-এ #১", ach2: "৫টি লাইভ প্রজেক্ট প্রকাশিত",
+      ach1: "“Ashraf Hosen Jubaed” লিখে Google-এ #১", ach2: "৬টি লাইভ প্রজেক্ট প্রকাশিত",
       ach3: "বাংলাদেশ-প্রথম টুল", ach4: "পুরোনো হার্ডওয়্যারেও দ্রুত",
       labNo: "✦ লাইভ ল্যাব", labH: "এখানেই <span class=\"grad\">চেষ্টা করুন</span>",
       labP: "দুই ট্যাপে সঠিক টুলটা খুঁজুন, নিজের ব্রাউজার থেকে লাইভ স্ট্যাটাস চেক চলতে দেখুন, আর আপনার সংযোগটা দেখুন আমার টুলগুলো যেভাবে দেখে।",
@@ -2321,7 +2321,7 @@
       termPrint("<span class=\"t-ok\">Ashraf Hosen Jubaed</span> — independent builder from Bangladesh 🇧🇩<br>" +
         "Builds web tools, Android apps &amp; Chrome extensions. fakeData: <b>false</b>.");
     } else if (head === "projects") {
-      termPrint("5 live products: <b>CheckHost · NetPulse · ResumeGenie · NoAd Music · AdShield</b> — scrolling there ↓");
+      termPrint("6 live products: <b>CheckHost · NetPulse · ResumeGenie · NoAd Music · AdShield · Chrome Any-Codec Player</b> — scrolling there ↓");
       setTimeout(function(){ go("#projects"); }, 650);
     } else if (head === "about") {
       termPrint("Curious by default, useful on purpose — scrolling to About ↓");
@@ -3080,7 +3080,7 @@
 <script>
 (function(){
   "use strict";
-  /* Public repo count: live from GitHub API, HTML fallback 7 stays on any failure. */
+  /* Public repo count: live from GitHub API, HTML fallback 8 stays on any failure. */
   function applyRepoCount(n){
     if (!n || typeof n !== "number" || !isFinite(n) || n <= 0) return;
     n = Math.round(n);
@@ -3106,7 +3106,7 @@
     if (!data || typeof data.public_repos !== "number") throw new Error("Unexpected GitHub response");
     try { sessionStorage.setItem("gh-user-v1", JSON.stringify({ public_repos: data.public_repos })); } catch (e) {}
     applyRepoCount(data.public_repos);
-  }).catch(function(){ /* keep the honest HTML fallback (7) */ });
+  }).catch(function(){ /* keep the honest HTML fallback (8) */ });
 })();
 </script>
 
